@@ -14,13 +14,18 @@ func main() {
 	defer out.Flush()
 
 	fmt.Fscan(in, &troom, &tcond, &rez)
-	if troom <= tcond && (rez == "heat" || rez == "auto") {
-		fmt.Fprintln(out, tcond)
-	} else if troom <= tcond && (rez == "fan" || rez == "freeze") {
-		fmt.Fprintln(out, troom)
-	} else if troom > tcond && (rez == "auto" || rez == "freeze") {
-		fmt.Fprintln(out, tcond)
-	} else if troom >= tcond && (rez == "fan" || rez == "heat") {
-		fmt.Fprintln(out, troom)
+	switch rez {
+	case "heat":
+		if troom <= tcond {
+			troom = tcond
+		}
+	case "freeze":
+		if troom > tcond {
+			troom = tcond
+		}
+	case "auto":
+		troom = tcond
 	}
+
+	fmt.Fprintln(out, troom)
 }
